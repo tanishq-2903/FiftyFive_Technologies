@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Frontend</title>
+</head>
+<body>
+  <h1>Frontend Running </h1>
+
+  <button onclick="checkHealth()">Check Backend Health</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function checkHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        document.getElementById('result').innerText = data.status;
+      } catch (err) {
+        document.getElementById('result').innerText = "Error connecting backend";
+      }
+    }
+  </script>
+</body>
+</html>
